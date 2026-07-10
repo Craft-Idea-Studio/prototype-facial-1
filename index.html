@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#78dc77",
+            "error": "#ba1a1a",
+            "outline": "#747878",
+            "tertiary-fixed": "#94f990",
+            "surface-container-low": "#f3f3f3",
+            "surface-bright": "#f9f9f9",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#005313",
+            "surface-container": "#eeeeee",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#656464",
+            "primary-container": "#1c1b1b",
+            "on-primary-fixed": "#1c1b1b",
+            "on-background": "#1a1c1c",
+            "outline-variant": "#c4c7c7",
+            "inverse-primary": "#c8c6c5",
+            "surface-container-highest": "#e2e2e2",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface": "#f9f9f9",
+            "surface-variant": "#e2e2e2",
+            "on-primary-container": "#858383",
+            "on-surface-variant": "#444748",
+            "on-secondary-fixed": "#1b1c1c",
+            "inverse-surface": "#2f3131",
+            "tertiary": "#000000",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#002204",
+            "surface-container-high": "#e8e8e8",
+            "secondary-fixed": "#e4e2e1",
+            "on-surface": "#1a1c1c",
+            "on-secondary-fixed-variant": "#474746",
+            "inverse-on-surface": "#f1f1f1",
+            "secondary-container": "#e4e2e1",
+            "on-tertiary-container": "#32963b",
+            "primary": "#000000",
+            "secondary": "#5f5e5e",
+            "background": "#f9f9f9",
+            "secondary-fixed-dim": "#c8c6c5",
+            "on-primary-fixed-variant": "#474646",
+            "tertiary-container": "#002204",
+            "surface-tint": "#5f5e5e",
+            "primary-fixed-dim": "#c8c6c5",
+            "on-error": "#ffffff",
+            "surface-dim": "#dadada",
+            "primary-fixed": "#e5e2e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "section-desktop": "120px",
+            "margin-desktop": "80px",
+            "margin-mobile": "20px",
+            "base": "8px",
+            "section-mobile": "64px",
+            "gutter": "24px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Hanken Grotesk"],
+            "display-lg": ["Hanken Grotesk"],
+            "body-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Hanken Grotesk"],
+            "headline-md": ["Hanken Grotesk"],
+            "label-md": ["Hanken Grotesk"],
+            "display-lg-mobile": ["Hanken Grotesk"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f9f9f9;
+      color: #1a1c1c;
+    }
+    .full-bleed {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+    }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background-color: rgba(255, 255, 255, 0.8);
+      border-bottom: 1px solid #e2e2e2;
+    }
+  </style>
+</head>
+<body class="bg-background selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+<!-- Top Navigation Bar -->
+<nav class="sticky-nav">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-20 h-20 flex items-center justify-between">
+<div class="flex-1 flex gap-8 items-center">
+<a class="font-label-md text-primary uppercase tracking-widest hover:text-secondary transition-colors" href="#">Shop</a>
+<a class="font-label-md text-primary uppercase tracking-widest hover:text-secondary transition-colors" href="#">Philosophy</a>
+<a class="font-label-md text-primary uppercase tracking-widest hover:text-secondary transition-colors" href="#">Routine</a>
+</div>
+<div class="flex-shrink-0">
+<h1 class="font-headline-md text-headline-md tracking-tighter text-primary"><a class="hover:text-primary transition-colors" href="https://sites.google.com/view/craft-ideas-studio/home" target="_blank" rel="noopener noreferrer">CRAFT IDEA'S STUDIO</a></h1>
+</div>
+<div class="flex-1 flex justify-end gap-6 items-center">
+<button class="material-symbols-outlined text-primary hover:text-secondary transition-colors">search</button>
+<button class="material-symbols-outlined text-primary hover:text-secondary transition-colors">shopping_bag</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Dynamic Hero Section -->
+<section class="relative min-h-[80vh] flex items-center overflow-hidden bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-20 grid lg:grid-cols-2 gap-12 items-center py-20">
+<div class="order-2 lg:order-1 z-10">
+<span class="inline-block px-4 py-1.5 bg-tertiary-fixed text-on-tertiary-fixed font-label-sm uppercase tracking-widest rounded-full mb-6">Natural Skincare</span>
+<h2 class="font-display-lg text-display-lg-mobile lg:text-display-lg text-primary mb-6">Healthy Skin<br/>Starts Here</h2>
+<p class="font-body-lg text-on-surface-variant mb-10 max-w-lg leading-relaxed">
+            Discover the purifying power of activated charcoal. Our studio-crafted formula deep cleanses, controls oil, and leaves your skin feeling naturally refreshed and balanced.
+          </p>
+<div class="flex flex-wrap gap-4">
+<a class="inline-block px-12 py-5 bg-primary text-white font-label-md rounded-lg hover:bg-secondary transition-all transform hover:-translate-y-0.5" href="#">Shop Collection</a>
+<a class="inline-block px-12 py-5 border border-outline text-primary font-label-md rounded-lg hover:bg-surface-container transition-all" href="#">Learn More</a>
+</div>
+</div>
+<div class="order-1 lg:order-2 relative h-[500px] lg:h-[700px] flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary-fixed/20 to-transparent rounded-full blur-3xl"></div>
+<img alt="Facial Wash Hero Product" class="relative z-10 h-full w-auto object-contain drop-shadow-2xl animate-[float_6s_ease-in-out_infinite]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe40lMSCyRgmjxCpCnL9N-jjL4dZy2fqsBtI1v-Up-rlkMVCvnZxvSBtrjeCgbko--1JUFKRUAuMW-29sVNWit5WqppDJU8o4Z-N-6dNG2Rk-VeDzNIFHSephL0uKE21HU_Whx2xQr0ea0eDkc_nj-LhOh4BIDTS6ocZebx-_RUccxw9K2qfFcC5kIQ5j1m84ENIl62t7K7bZiisSqWnVyrL5R8-1541sk0652U-gn6apo_a1QBf0mdhvQPKLvEaptwmY"/>
+</div>
+</div>
+</section>
+<!-- Modern Features Bar -->
+<section class="bg-surface-container-highest border-y border-outline-variant">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-20 py-12">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-col items-center text-center gap-3 group">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:bg-tertiary-fixed-dim transition-colors duration-500">
+<span class="material-symbols-outlined text-primary text-3xl">water_drop</span>
+</div>
+<p class="font-label-md text-primary uppercase tracking-widest">Deep Cleansing</p>
+</div>
+<div class="flex flex-col items-center text-center gap-3 group">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:bg-tertiary-fixed-dim transition-colors duration-500">
+<span class="material-symbols-outlined text-primary text-3xl">opacity</span>
+</div>
+<p class="font-label-md text-primary uppercase tracking-widest">Oil Control</p>
+</div>
+<div class="flex flex-col items-center text-center gap-3 group">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:bg-tertiary-fixed-dim transition-colors duration-500">
+<span class="material-symbols-outlined text-primary text-3xl">spa</span>
+</div>
+<p class="font-label-md text-primary uppercase tracking-widest">Hydrating Formula</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Split Benefit Section -->
+<section class="max-w-[1440px] mx-auto px-6 lg:px-20 py-section-desktop">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="relative rounded-2xl overflow-hidden group">
+<img alt="Facial Toner" class="w-full h-[600px] object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHibLo8LtRf6blB5q2RoDqr8eqlN8vGN85y0bQuXv4N7KDLG1bmtpRUN2tM20pHOdePrMvRwp8Ekn9UmvP6HgAO9GneY6j3sEUnib8BeGJAl4-qajNWAp2BLgbcgHPbmoXPZnPrcRYZvUfy4j--sQBaJsEJqiI_i7fWEnRGGetMdYvVqLrApRU1E2ICbk-flkAGdceBtHaPqBTuKyXLAHRrf1xm2_qLbPSzTOR8ZhO_1QK_OsIfoxljrlxjuqQvWdhSCI"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="lg:pl-12">
+<h3 class="font-display-lg text-4xl lg:text-5xl text-primary mb-8 leading-tight">Refine, Revitalize &amp; Rebalance</h3>
+<p class="font-body-lg text-on-surface-variant mb-10 leading-relaxed">
+            Our signature charcoal facial toner completes your routine by removing any remaining impurities while soothing the skin with premium botanical extracts.
+          </p>
+<div class="grid sm:grid-cols-2 gap-6 mb-12">
+<div class="flex items-center gap-4 group">
+<div class="flex-shrink-0 w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center group-hover:bg-on-tertiary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<span class="font-label-md text-primary">Removes impurities</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="flex-shrink-0 w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center group-hover:bg-on-tertiary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<span class="font-label-md text-primary">Refreshes skin</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="flex-shrink-0 w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center group-hover:bg-on-tertiary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<span class="font-label-md text-primary">Gentle daily care</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="flex-shrink-0 w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center group-hover:bg-on-tertiary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<span class="font-label-md text-primary">Premium ingredients</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-2 font-label-md text-primary underline underline-offset-8 hover:text-secondary decoration-tertiary-fixed decoration-4" href="#">Explore the routine <span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="bg-surface-container-low py-section-desktop">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-20">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div>
+<h2 class="font-headline-lg text-4xl mb-4">Our Essentials</h2>
+<p class="text-on-surface-variant font-body-md max-w-md">Engineered for all skin types, crafted for daily renewal.</p>
+</div>
+<a class="font-label-md text-primary border-b-2 border-primary pb-1" href="#">Shop All Products</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Item 1 -->
+<div class="bg-white rounded-2xl p-6 group transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-square bg-surface rounded-xl mb-6 overflow-hidden flex items-center justify-center p-8">
+<img alt="Facial Wash" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzjUJyjJDfs-HQkM_5gYYtCxbSZq6VttbYFI62bNxLCrnjaNU3KAn7kbMlCcsJYpYOgV2UBCFwkPDbKLWFNwEzkkdPeCKo8HbJSIPzIpKvVfofZLtpO-e-HlyJ9U_U1AwHoEycK9zuPwYvZWqCl4C3-3odzbR5gDP_fij8SCM89N51Enri7JoHkgk_1erWuNy0vfL8G7aOdHzmFxAO5gdzhxwvMOgQQn1F_NLH7aLlFfFPFVaVtpgdQVryTelk5dOEmMY"/>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-xl">Facial Wash</h4>
+<p class="font-label-md text-primary">$28</p>
+</div>
+<p class="font-body-md text-on-surface-variant mb-6">Deep clean &amp; oil control</p>
+<button class="w-full py-3 bg-primary text-white font-label-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">Add to Bag</button>
+</div>
+<!-- Item 2 -->
+<div class="bg-white rounded-2xl p-6 group transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-square bg-surface rounded-xl mb-6 overflow-hidden flex items-center justify-center p-8">
+<img alt="Facial Toner" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhXcZ-h2rfNcv4HW0yFCjHr-k9ySMOtr3E7HcOru-d0kRM7OVGIX2IhEb2ERDBART5c3l1SVQrYlNeUbrYUwyXk0_yBWOyXcW2n1mqxLU_xnhPiFuihvMkbzr6sKajxJYntT8UW-Xiemb6rzRmcv-dmw1Eb0jdJ214uPqmT8yvXzXCz24xrkhd1dAMcO85o4rAdhafp76Ve6XYNlRh2bpd6ItzMfE7j8MmCBpIUam6ZWBdW-JfgwCyWWvFO0vZ-PcgrYY"/>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-xl">Facial Toner</h4>
+<p class="font-label-md text-primary">$32</p>
+</div>
+<p class="font-body-md text-on-surface-variant mb-6">Balance &amp; Refresh</p>
+<button class="w-full py-3 bg-primary text-white font-label-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">Add to Bag</button>
+</div>
+<!-- Item 3 -->
+<div class="bg-white rounded-2xl p-6 group transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="aspect-square bg-surface rounded-xl mb-6 overflow-hidden flex items-center justify-center p-8">
+<img alt="Facial Cream" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjSzJ3YwR9OUJyqx50fZt1-EFI_aZ4yio_1taxRIZwFUdjSNC2_In3pqo0KyyuXasV60D20OuoY4Rw9y9Sb3s78-4g1DV-wvBByOOG3gGJrA_M-RHzd6Yw6IMkrqabWd_MLbY9MWWxbXG6jOraYKCEbxhCyTFXGceOnKjUPHh8cPao3P2xlKMEjoA2XNuMQQewtHkaUedSwyBbh9KUQ4s__GOF9rDeEOsNgCEz2tUbDDoBr-0PAizaY_NZuGmLIwLmQHI"/>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-xl">Facial Cream</h4>
+<p class="font-label-md text-primary">$45</p>
+</div>
+<p class="font-body-md text-on-surface-variant mb-6">Nourish &amp; Hydrate</p>
+<button class="w-full py-3 bg-primary text-white font-label-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">Add to Bag</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonial Section -->
+<section class="max-w-[1440px] mx-auto px-6 lg:px-20 py-section-desktop text-center">
+<div class="max-w-2xl mx-auto">
+<div class="flex justify-center gap-1 mb-8">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<blockquote class="font-display-lg text-2xl lg:text-3xl italic text-primary mb-8 leading-relaxed">
+          "This is one of the best skincare products I've used. My skin feels clean, smooth, and refreshed every day. The charcoal formula is a game changer."
+        </blockquote>
+<div class="flex items-center justify-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center font-bold">HS</div>
+<div class="text-left">
+<p class="font-label-md text-primary">Happy Customer</p>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-widest">Verified Buyer</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Promotional Banner -->
+<section class="full-bleed bg-primary-container text-white py-24 text-center overflow-hidden relative">
+<div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-tertiary rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-tertiary rounded-full blur-3xl"></div>
+</div>
+<div class="relative z-10 px-6">
+<p class="font-label-md text-secondary-fixed-dim uppercase tracking-[0.3em] mb-4">Limited Time Offer</p>
+<h2 class="font-display-lg text-6xl lg:text-8xl mb-8">20% OFF</h2>
+<p class="font-body-lg text-surface-variant max-w-xl mx-auto mb-12">Join our community and enjoy exclusive savings on your first purchase of the complete charcoal routine.</p>
+<a class="inline-block px-12 py-5 bg-white text-black font-label-md rounded-lg hover:bg-surface-container transition-all" href="#">Claim Discount Today</a>
+</div>
+</section>
+<!-- Trust Badges -->
+<section class="max-w-[1440px] mx-auto px-6 lg:px-20 py-20">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary">verified</span>
+</div>
+<p class="font-label-sm text-primary uppercase tracking-widest">Premium Quality</p>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary">eco</span>
+</div>
+<p class="font-label-sm text-primary uppercase tracking-widest">Natural Ingredients</p>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary">pets</span>
+</div>
+<p class="font-label-sm text-primary uppercase tracking-widest">Cruelty Free</p>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary">favorite</span>
+</div>
+<p class="font-label-sm text-primary uppercase tracking-widest">Made with Care</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Site Footer -->
+<footer class="bg-surface-container text-on-surface-variant pt-20 pb-12">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-20">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+<div class="col-span-1 lg:col-span-1">
+<h3 class="font-headline-md text-primary mb-6"><a class="hover:text-primary transition-colors" href="https://sites.google.com/view/craft-ideas-studio/home" target="_blank" rel="noopener noreferrer">CRAFT IDEA'S STUDIO</a></h3>
+<p class="font-body-md mb-8">Modern skincare rooted in nature and science. Purifying skin, one routine at a time.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center hover:bg-tertiary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">face_nod</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center hover:bg-tertiary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">photo_camera</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center hover:bg-tertiary-fixed transition-colors" href="#">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">alternate_email</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-primary uppercase tracking-widest mb-6">Shop</h4>
+<ul class="space-y-4 font-body-md">
+<li><a class="hover:text-primary transition-colors" href="#">All Products</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cleansers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Toners</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Moisturizers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary uppercase tracking-widest mb-6">Company</h4>
+<ul class="space-y-4 font-body-md">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Our Philosophy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary uppercase tracking-widest mb-6">Newsletter</h4>
+<p class="font-body-md mb-6">Join for updates and early access to new launches.</p>
+<form class="flex gap-2">
+<input class="bg-white border-none rounded-lg px-4 py-3 flex-1 text-sm focus:ring-2 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary text-white px-6 py-3 rounded-lg font-label-sm">Join</button>
+</form>
+</div>
+</div>
+<div class="pt-12 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="font-label-sm text-on-surface-variant">© 2024 <a class="hover:text-primary transition-colors" href="https://sites.google.com/view/craft-ideas-studio/home" target="_blank" rel="noopener noreferrer">Craft Idea's Studio</a>. All rights reserved.</p>
+<div class="flex flex-wrap justify-center gap-8 font-label-sm">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Shipping &amp; Returns</a>
+</div>
+</div>
+</div>
+</footer>
+<style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+</body></html>
